@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1' # weekly: catch a new @airtable/blocks release breaking the build
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run bundle
+      - name: Latest Blocks SDK still builds
+        if: github.event_name == 'schedule'
+        run: |
+          npm install --no-save @airtable/blocks@latest
+          npm run typecheck && npm run bundle

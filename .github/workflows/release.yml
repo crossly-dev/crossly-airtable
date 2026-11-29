@@ -1,0 +1,54 @@
+name: Release
+
+# Uploads the extension to Airtable with `block release`. Runs on a v* tag, or by hand.
+# Needs (repo settings): secret AIRTABLE_API_KEY (a personal access token with the block:manage scope) and
+# variables AIRTABLE_BASE_ID (app…) and AIRTABLE_BLOCK_ID (blk…) of the extension created in Airtable.
+# Without them the job checks and bundles, then says what is missing.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      command:
+        description: 'block command: release (update the extension) or submit (send this build for Marketplace review)'
+        type: choice
+        options: [release, submit]
+        default: release
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: airtable
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - name: Upload to Airtable
+        env:
+          AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}
+          BASE_ID: ${{ vars.AIRTABLE_BASE_ID }}
+          BLOCK_ID: ${{ vars.AIRTABLE_BLOCK_ID }}
+          COMMAND: ${{ inputs.command || 'release' }}
+        run: |
+          if [ -z "$AIRTABLE_API_KEY" ] || [ -z "$BASE_ID" ] || [ -z "$BLOCK_ID" ]; then
+            echo "::warning::Not uploaded: set the AIRTABLE_API_KEY secret and the AIRTABLE_BASE_ID / AIRTABLE_BLOCK_ID variables."
+            exit 0
+          fi
+          printf '{\n    "blockId": "%s",\n    "baseId": "%s"\n}\n' "$BLOCK_ID" "$BASE_ID" > .block/remote.json
+          npm install --global @airtable/blocks-cli@3
+          block set-api-key "$AIRTABLE_API_KEY" > /dev/null
+          block "$COMMAND" < /dev/null
+      - name: GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag || gh release view "$GITHUB_REF_NAME"

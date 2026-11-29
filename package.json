@@ -1,0 +1,28 @@
+{
+  "name": "crossly-airtable",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Crossly for Airtable: list records on every marketplace Crossly supports, add them to inventory, and sync status and links back.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/crossly-dev/crossly-airtable.git" },
+  "homepage": "https://crossly.net",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "bundle": "node scripts/bundle.mjs",
+    "check": "npm run typecheck && npm test && npm run bundle"
+  },
+  "dependencies": {
+    "@airtable/blocks": "^1.19.0",
+    "react": "^16.14.0",
+    "react-dom": "^16.14.0"
+  },
+  "devDependencies": {
+    "@types/react": "^16.14.71",
+    "@types/react-dom": "^16.9.25",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": { "node": ">=20" }
+}
