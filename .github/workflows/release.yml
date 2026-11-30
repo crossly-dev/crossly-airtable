@@ -46,7 +46,8 @@ jobs:
           printf '{\n    "blockId": "%s",\n    "baseId": "%s"\n}\n' "$BLOCK_ID" "$BASE_ID" > .block/remote.json
           npm install --global @airtable/blocks-cli@3
           block set-api-key "$AIRTABLE_API_KEY" > /dev/null
-          block "$COMMAND" < /dev/null
+          # `block submit` asks "ready to submit? [N]" and quits unless it reads y.
+          echo y | block "$COMMAND"
       - name: GitHub release
         if: startsWith(github.ref, 'refs/tags/v')
         env:

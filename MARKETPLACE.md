@@ -46,26 +46,25 @@ Everything the listing form (opened by `block submit`) asks for. Copy each block
 > 2. Paste the review token (sent with this submission; it belongs to a Crossly sandbox account, so nothing is
 >    really published) and click **Connect**.
 > 3. Settings are already filled in for the "Items" table. Click **Done**.
-> 4. Select the "Vintage denim jacket" row, leave **List on marketplaces** and **Crossly Shop** selected, and click
+> 4. Select the "Vintage Levi's trucker jacket" row, leave **List on marketplaces** and **Crossly Shop** selected, and click
 >    **List 1 record**. The record's Crossly listing ID, Status and Links fields fill in.
 > 5. Click **Sync**. Status and Live on update from Crossly.
-> 6. Switch to **Add to inventory**, select "Ceramic mug set" and click **Add 1 record**. Its Crossly item ID fills
+> 6. Switch to **Add to inventory**, select "Handmade stoneware mug set" and click **Add 1 record**. Its Crossly item ID fills
 >    in.
 >
 > Sign up for your own account at https://crossly.net. API reference: https://crossly.net/docs.
 
-## Still to do by hand (needs an Airtable account)
+## Status
 
-1. **Create the extension.** In any base: Extensions → Add an extension → Build a custom extension. Note the `app…`
-   base ID and `blk…` block ID.
-2. **Repo settings:** secret `AIRTABLE_API_KEY` (personal access token, `block:manage` scope), variables
-   `AIRTABLE_BASE_ID` and `AIRTABLE_BLOCK_ID`. Then run the Release workflow (`release`).
-3. **Example base:** create a base, import `example-base/items.csv` as a table named "Items", add text fields
-   Crossly listing ID, Crossly item ID, Status, Live on (single line) and Links, Last error (long text), add the
-   extension and map the fields. Share it with a read-only link for the reviewers.
-4. **Review token:** create a test token in the Crossly sandbox (https://crossly.net/docs/api-sandbox) with the
-   scopes inventory:write, listings:read, listings:write, accounts:read.
-5. **Screenshots:** the settings screen, the send screen with marketplaces picked, and the base after a sync.
-6. **Walkthrough video (1–2 min):** connect, map, list, sync.
-7. **Submit:** run the Release workflow with `submit` (or `block submit` locally) and fill in the form with the
-   copy above.
+Submitted for Marketplace review on 2026-11-30 (`block submit` from v0.1.0, submission `recnQDuoRss1l40Gt`, listing form
+filled). Extension `blkvEdHW4HJ8kJKsv` lives in the example base "Crossly inventory (example)" (`appIbVrPy8DO0XOLk`);
+the repo variables `AIRTABLE_BASE_ID` / `AIRTABLE_BLOCK_ID` and the `airtable` environment secret `AIRTABLE_API_KEY`
+point at it.
+
+The review token is a live personal access token on a dedicated Crossly review account (the sandbox at
+sandbox.crossly.net was down, and the extension always calls https://crossly.net/api, which refuses `test`
+tokens). Add to inventory works end to end with it; List reports the account's unfinished Crossly Shop setup
+(no payout account), which the reviewer instructions explain.
+
+To ship an update: tag `v*` (runs `block release`), then run the Release workflow with `submit` (or `block submit`
+locally) for a new review.
