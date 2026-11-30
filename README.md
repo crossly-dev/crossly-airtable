@@ -75,3 +75,9 @@ support@crossly.net · [API docs](https://crossly.net/docs) · [Privacy](https:/
 [Terms](https://crossly.net/legal/terms)
 
 MIT licensed.
+
+## Links
+
+- [Create a free Crossly account](https://crossly.net/register)
+- [API quickstart](https://crossly.net/docs/api-quickstart)
+- [All Crossly developer tools](https://github.com/crossly-dev)
