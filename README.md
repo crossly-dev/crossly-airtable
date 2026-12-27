@@ -1,20 +1,21 @@
-# Crossly for Airtable
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+<h1 align="center">Crossly for Airtable</h1>
+<p align="center">Airtable extension for Crossly: list records from your base on every connected marketplace and sync status and links back, for resellers.</p>
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-integration.svg" alt="Official Crossly integration" height="28"></a><br>
+  <a href="https://github.com/crossly-dev/crossly-airtable/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/crossly-airtable/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/crossly-dev/crossly-airtable/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-airtable" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/api-quickstart">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
 
-[![CI](https://github.com/crossly-dev/crossly-airtable/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/crossly-airtable/actions/workflows/ci.yml)
-
-An [Airtable extension](https://airtable.com/developers/extensions) for [Crossly](https://crossly.net), the
-crosslisting platform for resellers. Keep your inventory in Airtable and:
-
-- **List on marketplaces.** Send records to eBay, Poshmark, Mercari, Depop, Etsy, Crossly Shop and every other
-  marketplace connected to your Crossly account, in one click.
-- **Add to inventory.** Send records to your Crossly inventory without publishing anything.
-- **Sync back.** Write each listing's status, the marketplaces it is live on, and links to every marketplace
-  listing back into your base, plus the reason when a marketplace rejected it.
-
-You choose the table, the view, and which field holds the title, price, photos and the rest. Nothing about your
-base is hard-coded.
-
-## Using it
+## Quick start
 
 1. In Crossly, open **Settings → API & webhooks → Personal access tokens** and create a token with the scopes
    `inventory:write`, `listings:read`, `listings:write` and `accounts:read`.
@@ -42,6 +43,20 @@ base is hard-coded.
 Sending is safe to repeat. A record that already has a Crossly ID is skipped, and each request carries an
 idempotency key plus a reference to the record, so a retry or a double click never creates a second listing.
 
+## Overview
+
+An [Airtable extension](https://airtable.com/developers/extensions) for [Crossly](https://crossly.net), the
+crosslisting platform for resellers. Keep your inventory in Airtable and:
+
+- **List on marketplaces.** Send records to eBay, Poshmark, Mercari, Depop, Etsy, Crossly Shop and every other
+  marketplace connected to your Crossly account, in one click.
+- **Add to inventory.** Send records to your Crossly inventory without publishing anything.
+- **Sync back.** Write each listing's status, the marketplaces it is live on, and links to every marketplace
+  listing back into your base, plus the reason when a marketplace rejected it.
+
+You choose the table, the view, and which field holds the title, price, photos and the rest. Nothing about your
+base is hard-coded.
+
 ## Development
 
 ```bash
@@ -67,7 +82,7 @@ The pure logic (field mapping, the API client, sync summaries) lives in `fronten
 Marketplace review). It needs the `AIRTABLE_API_KEY` secret (`block:manage` scope) and the `AIRTABLE_BASE_ID` and
 `AIRTABLE_BLOCK_ID` variables in the repository settings. Without them it checks and bundles only.
 
-Marketplace listing copy, reviewer instructions and the example base are in [MARKETPLACE.md](MARKETPLACE.md).
+Marketplace listing copy, reviewer instructions and the example base are in [MARKETPLACE.md](https://github.com/crossly-dev/crossly-airtable/blob/main/MARKETPLACE.md).
 
 ## Support
 
@@ -81,3 +96,13 @@ MIT licensed.
 - [Create a free Crossly account](https://crossly.net/register)
 - [API quickstart](https://crossly.net/docs/api-quickstart)
 - [All Crossly developer tools](https://github.com/crossly-dev)
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
