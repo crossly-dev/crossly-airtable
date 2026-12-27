@@ -17,7 +17,7 @@
 
 ## Quick start
 
-1. In Crossly, open **Settings → API & webhooks → Personal access tokens** and create a token with the scopes
+1. In Crossly, open **Settings → API & developers → Personal Access Tokens** and create a token with the scopes
    `inventory:write`, `listings:read`, `listings:write` and `accounts:read`.
 2. In your base, add the extension, paste the token and click **Connect**. The token is saved in your browser only,
    never in the base. Each collaborator connects their own Crossly account.
